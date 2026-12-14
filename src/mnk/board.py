@@ -57,4 +57,23 @@ class Board:
         print(self.array)
 
     def winner(self):
-        """Platzhalter: gibt vorerst nichts zurück, also None."""
+        """Gibt 1 oder 2 zurück, wenn jemand k Steine in Folge hat, sonst None."""
+        richtungen = [(0,1),(1,0),(1,1),(-1,1)]
+        for reihe in range(self.m):
+            for spalte in range(self.n):
+                spieler = self.array[reihe,spalte]
+                if spieler != 0:
+                    for d_spalte, d_reihe in richtungen:
+                        if self.count_line(reihe, spalte, d_reihe, d_spalte) >= self.k:
+                            return int(spieler)
+            return None
+
+    def count_line(self, reihe, spalte, d_reihe, d_spalte):
+        """Zählt gleiche Steine ab (reihe, spalte) in Richtung (d_reihe, d_spalte)."""
+        spieler = self.array[reihe, spalte]
+        count = 0
+        while self.is_on_board(reihe,spalte) and self.array[reihe,spalte] == spieler:
+            count = count + 1
+            reihe = reihe + d_reihe
+            spalte = spalte + d_spalte 
+        return count
