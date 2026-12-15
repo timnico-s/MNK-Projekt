@@ -54,7 +54,22 @@ class Board:
 
     def display(self):
         """Platzhalter: gibt vorerst das rohe Array aus."""
-        print(self.array)
+        symbole = [".", "X", "0"]
+        buchstaben = "abcdefghijklmnopqrstuvwxyz"
+        if self.n > len(buchstaben):
+            raise ValueError("Die Anzeige erlaubt höchstens 26 Spalten.")
+        breite = len(str(self.m))
+        header = " " * breite
+        for col in range(self.n):
+            header = header + " " + buchstaben[col]
+        print(header)
+        for row in range(self.m):
+            label = str(row + 1)
+            line = " " * (breite - len(label)) + label
+            for col in range(self.n):
+                line = line + " " + symbole[self.array[row, col]]
+            print(line)
+        
 
     def winner(self):
         """Platzhalter: gibt vorerst nichts zurück, also None."""
