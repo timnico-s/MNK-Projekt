@@ -56,24 +56,24 @@ class Board:
         """Platzhalter: gibt vorerst das rohe Array aus."""
         print(self.array)
 
-    def winner(self):
+    def winner(self): #durchläuft alle Felder und ruft für jeden Stein count_line in die Vier richtungen auf
         """Gibt 1 oder 2 zurück, wenn jemand k Steine in Folge hat, sonst None."""
-        richtungen = [(0, 1), (1, 0), (1, 1), (-1, 1)]
+        richtungen = [(0, 1), (1, 0), (1, 1), (-1, 1)] #oben, rechts, oben-rechts, unten-rechts, damit ist alles abgedeckt
         for reihe in range(self.m):
             for spalte in range(self.n):
-                spieler = self.array[reihe, spalte]
-                if spieler != 0:
-                    for d_spalte, d_reihe in richtungen:
+                spieler = self.array[reihe, spalte] #speichert den Wert des Startfelds
+                if spieler != 0:                            #Wenn Stein gefunden:
+                    for d_spalte, d_reihe in richtungen:    #zählt in vier Richtungen wie viele gleiche Steine liegen
                         if self.count_line(reihe, spalte, d_reihe, d_spalte) >= self.k:
-                            return int(spieler)
+                            return int(spieler)             #gibt den Spieler aus welcher genügend Steine in richtiger Reihenfolge hat
         return None
 
     def count_line(self, reihe, spalte, d_reihe, d_spalte):
         """Zählt gleiche Steine ab (reihe, spalte) in Richtung (d_reihe, d_spalte)."""
-        spieler = self.array[reihe, spalte]
+        spieler = self.array[reihe, spalte] #speichert den Wert des Startfelds
         count = 0
-        while self.is_on_board(reihe, spalte) and self.array[reihe, spalte] == spieler:
+        while self.is_on_board(reihe, spalte) and self.array[reihe, spalte] == spieler: #Prüft ob wir noch auf dem Feld sind und ob es derselbe Spieler ist
             count = count + 1
-            reihe = reihe + d_reihe
-            spalte = spalte + d_spalte
+            reihe = reihe + d_reihe     #für d_reihe und d_spalte werden die Richtungen aus Winner übertragen.
+            spalte = spalte + d_spalte  #durch das Addieren gehen wir in jede Richtung
         return count
